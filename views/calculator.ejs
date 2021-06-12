@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link rel="stylesheet" href="public/css/style.css">
+    <title>Calculator</title>
+</head>
+<html>
+    <%include partials/navbar.ejs %>
+    <h1 id = "head">WELCOME TO CALCULATOR</h1>
+    <h3 id = "headTwo">(Only calculates for 2 numbers)</h3>
+    <div class = "container">
+        <input type = "number" placeholder = "Enter first number" id = "inputOne">
+        <input type = "number" placeholder = "Enter second number" id = "inputTwo">
+        <h2 id = "resultText">Result:</h2>
+        <h1 id = "result">Result will show here</h1>
+        <button id = "add" class = "function spe bigButton">Add</button>
+        <button id = "subtract" class = "function bigButton">Subtract</button>
+        <button id = "multiply" class = "function bigButton">Multiply</button>
+        <button id = "divide" class = "function bigButton">Divide</button>
+        <button id = "power"class = "function bigButton"> Power</button>
+        <button id = "special" class = "function spe2 bigButton">Divide with remainder</button>
+    </div>
+    <script>
+        document.getElementById("add").onclick = function() {
+            let a = document.getElementById("inputOne").value;
+            let b = document.getElementById("inputTwo").value;
+            document.getElementById("result").innerHTML = +a + +b;
+        }
+        document.getElementById("subtract").onclick = function() {
+            let a = document.getElementById("inputOne").value;
+            let b = document.getElementById("inputTwo").value;
+            document.getElementById("result").innerHTML = a - b;
+        }
+        document.getElementById("multiply").onclick = function() {
+            let a = document.getElementById("inputOne").value;
+            let b = document.getElementById("inputTwo").value;
+            document.getElementById("result").innerHTML = a * b;
+        }
+        document.getElementById("divide").onclick = function() {
+            let a = document.getElementById("inputOne").value;
+            let b = document.getElementById("inputTwo").value;
+            document.getElementById("result").innerHTML = a/b;
+        }
+        document.getElementById("power").onclick = function() {
+            let a = document.getElementById("inputOne").value;
+            let b = document.getElementById("inputTwo").value;
+            document.getElementById("result").innerHTML = a ** b;
+        }
+        document.getElementById("special").onclick = function() {
+            let a = document.getElementById("inputOne").value;
+            let b = document.getElementById("inputTwo").value;
+            document.getElementById("result").innerHTML = Math.floor(a/b) + " r " + a%b;
+        }
+    </script>
+</html>

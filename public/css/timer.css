@@ -1,0 +1,89 @@
+.header {  
+    text-align:center;
+    color: rgb(8, 63, 107);
+
+}
+.link-spacing{
+    padding:10px;
+    color:rgb(8, 63, 107);
+}
+.link-spacing:hover{
+    color: rgb(112, 5, 5);
+    font-weight:bold;
+}
+#button{
+    font-size:60px;
+    padding:20px;
+    margin:20px;
+    color: rgb(8, 63, 107);
+    background-color:rgb(216, 184, 184);
+}
+#button:hover {
+    background-color: rgb(112, 5, 5);
+    color:rgb(184, 181, 4);
+    cursor: pointer;
+}
+#button2{
+    font-size:60px;
+    padding:20px;
+    margin:20px;
+    color: rgb(8, 63, 107);
+    background-color:rgb(216, 184, 184);
+}
+#button2:hover {
+    background-color: rgb(112, 5, 5);
+    color:rgb(184, 181, 4);
+    cursor: pointer;
+}
+#button3{
+    font-size:60px;
+    padding:20px;
+    margin:20px;
+    color: rgb(8, 63, 107);
+    background-color:rgb(216, 184, 184);
+}
+#button3:hover {
+    background-color: rgb(112, 5, 5);
+    color:rgb(184, 181, 4);
+    cursor: pointer;
+}
+.align{
+    text-align:center;
+}
+#enter-time {
+    text-align:center;
+}
+#Input{
+    background-color:black;
+    color: white;
+    font-size:30px;
+    height:35px;
+    width:240px;
+}  
+#Input2{
+    background-color:black;
+    color: white;
+    font-size:30px;
+    height:35px;
+    width:270px;
+} 
+#Input3{
+    background-color:black;
+    color: white;
+    font-size:30px;
+    height:35px;
+    width:280px;
+} 
+.btn {
+    color: rgb(8, 63, 107);
+    background-color:rgb(216, 184, 184);
+}
+.btn:hover {
+    background-color: rgb(112, 5, 5);
+    color:rgb(184, 181, 4);
+    cursor: pointer;
+}
+#timerdisplay {
+    font-size:100px;
+}
+

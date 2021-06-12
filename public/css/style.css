@@ -1,0 +1,378 @@
+/* Removes margins and padding from the list*/
+#completed, #myList {
+    margin: 0;
+    padding: 0;
+}
+#completed li, #myList li{
+    cursor: pointer;
+    background-color: rgb(0, 4, 85);
+    padding: 10px 50px ;
+    font-size: 15px;
+    user-select: none;
+    color:yellow;
+    position: relative;
+    list-style:none;
+}
+#completed li:nth-child(even), #myList li:nth-child(even){
+    background-color: yellow;
+    color:rgb(0, 4, 85);
+    
+}
+#completed li.check, #myList li.check{
+    text-decoration:line-through;
+    opacity:0.6;
+}
+#completed li.check::before, #myList li.check::before{
+    content:"";
+    border-color:green;
+    border-style:solid;
+    height:16px;
+    width:8px;
+    transform:rotate(45deg);
+    position: absolute;
+    border-width:0 2px 2px 0;
+    left:20px;
+    top:6px;
+}
+span.delete{
+    position: absolute;
+    right:10px;
+    top:0;
+    color:red;
+    font-size:30px;
+}
+span.delete:hover{
+    background-color:rgb(224, 99, 15);
+}
+#head{
+    color:rgb(114, 248, 215);
+    background-color:rgb(219, 127, 228);
+    text-decoration:underline;
+    font-family:sans-serif;
+    text-align:center;
+    font-size:40px;
+}
+#btn:hover{
+    background-color:red;
+    color:blue;
+}
+#todo{
+    color:red;
+    text-decoration: underline;
+}
+#complete{
+    color:green;
+    text-decoration: underline;
+}
+body{
+    font-family:Arial;
+}
+.todoContainer{
+    margin-left:10px;
+    margin-right:10px;
+}
+button:active, button:focus{
+    outline:none;
+}
+h1 {
+    text-align: center;
+}
+#playingTable td {
+    width: 100px;
+    height: 100px;
+}
+td.win,.winLine{
+    animation-name: winAnimation;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+td.vertical {
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+td.horizontal {
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+}
+#playingTable{
+    margin:0 50px;
+}
+.cross::after{
+    content:"X";
+    font-size:40px;
+    font-family:fantasy;
+}
+.circle::after{
+    content:"O";
+    font-size:40px;
+    font-family:fantasy;
+}
+.container{
+    text-align:center;
+}
+#playButton{
+    font-size:100px;
+    background-color:red;
+    color:black;
+}
+#playButton:hover{
+    background-color:red;
+    color:blue;
+    cursor:pointer;
+}
+#instruction{
+    width:400px;
+    margin:10px auto;
+}
+#homeButton{
+    position: absolute;
+    top:10px;
+    left:20px;
+}
+#homeButton > button{
+    font-size:20px;
+}
+body{
+    background-color:rgb(221, 214, 122);
+}
+#centerContainer {
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+.winLine.center.vertical{
+    position: absolute;
+    height: 250px;
+    border: 1px solid black;
+    transform: translateX(-4px) translateY(37.5px);
+
+}
+.winLine.right.vertical{
+    position: absolute;
+    height: 250px;
+    border: 1px solid black;
+    transform: translateX(102px) translateY(37.5px);
+
+}
+.winLine.left.vertical{
+    position: absolute;
+    height: 250px;
+    border: 1px solid black;
+    transform: translateX(-110px) translateY(37.5px);
+
+}
+.winLine.top.horizontal{
+    position: absolute;
+    height: 250px;
+    border: 1px solid black;
+    transform: rotate(90deg) translateY(4px) translateX(-74px);
+}
+.winLine.center.horizontal{
+    position: absolute;
+    height: 250px;
+    border: 1px solid black;
+    transform: rotate(90deg) translateY(4px) translateX(32px);
+
+}
+.winLine.bottom.horizontal{
+    position: absolute;
+    height: 250px;
+    border: 1px solid black;
+    transform: rotate(90deg) translateY(4px) translateX(137.5px);
+
+}
+.winLine{
+    pointer-events:none;
+    display:none;
+}
+.winLine.right.diagonal{
+    position: absolute;
+    height: 353.5px;
+    border: 1px solid black;
+    transform: rotate(45deg) translateY(-4px) translateX(-15px);
+
+}
+.winLine.left.diagonal{
+    position: absolute;
+    height: 353.5px;
+    border: 1px solid black;
+    transform: rotate(-45deg) translateX(12px) translateY(-15px);
+}
+@keyframes winAnimation{
+    0%, 100%{
+        color:black;
+        border-color:black;
+    }
+    50%{
+        color:green;
+        border-color:green;
+    }
+}
+#scoreTable{
+    margin: 0 auto;
+}
+#scoreTable,#scoreTable th,#scoreTable td{
+    border:1px solid black;
+    border-collapse: collapse;
+    padding: 5px 5px;
+}
+#scoreTable td{
+    height:40px;
+    font-size:40px;
+}
+#resetScore{
+    margin:20px;
+    font-size:20px;
+    background-color:yellow;
+    color:green;
+}
+#resetScore:hover{
+    color:purple;
+    background-color: green;
+    cursor: pointer;
+    font-size:22px;
+}
+#reset{
+    background-color: black;
+    color:white;
+    font-size:15px;
+}
+#reset:hover{
+    background-color: red;
+    color:black;
+    font-size:17px;
+    cursor:pointer;
+}
+@media only screen and (max-width:900px){
+    #reset{
+        display:none;
+    }
+}
+nav{
+    background-color:rgb(122, 52, 5);
+}
+.nav-item a{
+    color:rgb(130, 248, 114);
+}
+.nav-item a:hover{
+    color:rgb(59, 133, 49);
+}
+.nav-item.active a{
+    color:rgb(18, 143, 91);
+}
+.homeText{
+    margin-left:10px;
+}
+.gameHead{
+    color:blue;
+}
+.gameText{
+    color:rgb(109, 18, 6);
+}
+#head{
+    color:rgb(145, 15, 15);
+    text-align:center;
+}
+#headTwo{
+    color:rgb(5, 129, 32);
+    text-align:center;
+}
+body{
+    background-color:rgb(192, 174, 7);
+}
+#inputOne{
+    color:white;
+    background-color:black;
+    height:50px;
+    width:200px;
+    font-size:20px;
+    text-align:center;
+    margin-right: 100px;
+}
+#inputTwo{
+    color:white;
+    background-color:black;
+    height:50px;
+    width:200px;
+    font-size:20px;
+    text-align:center;
+}
+.container{
+    text-align:center;
+}
+#resultText{
+    font-size:40px;
+    color:rgb(13, 11, 129);
+}
+#result{
+    font-size:100px;
+    text-align:center;
+    color:rgb(5, 153, 12);
+}
+.function{
+    color:red;
+    background-color:blue;
+    height:75px;
+    width:200px;
+    margin-right:10px;
+    margin-top:20px;
+    font-size:30px;
+}
+.function:hover{
+    cursor:pointer;
+    background-color:limegreen;
+}
+.spe{
+    position:absolute;
+    right:1150px;
+}
+.spe2{
+    position:absolute;
+    right:80px;
+    font-size:20px;
+}
+.bigButton{
+    border-radius:12px;
+}
+.canvasContainer{
+    position:absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    height:100%;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+#start{
+    margin-left:630px;
+    width:150px;
+    height:75px;
+    font-size:30px;
+    color:red;
+    background-color:blue;
+}
+#snakeReset{
+    color: white;
+    background-color:black;
+    margin-left:1020px;
+    margin-top:300px;
+    width:150px;
+    height:75px;
+    font-size:30px;
+}
+#scoreContainer{
+    position:absolute;
+    left:1050px;
+    top:150px;
+}
+#settings{
+    position:absolute;
+    left:125px;
+    top:225px;
+}
+.inputValues{
+    width:40px;
+}

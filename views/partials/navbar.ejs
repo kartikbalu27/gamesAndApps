@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg ">
+    <a class="navbar-brand" href = "#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav">
+      <li class="nav-item <%if(current === "Home") {%> active<%}%>">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        <li class="nav-item <%if(current === "TicTacToe") {%> active<%}%>">
+          <a class="nav-link" href="/ticTacToe">TicTacToe</a>
+        </li>
+        <li class="nav-item <%if(current === "Todo") {%> active<%}%>">
+          <a class="nav-link" href="/todo">Todo</a>
+        </li>
+        <li class="nav-item <%if(current === "Stopwatch") {%> active<%}%>">
+          <a class="nav-link" href="/stopwatch">Stopwatch</a>
+        </li>
+        <li class="nav-item <%if(current === "Timer") {%> active<%}%>">
+          <a class="nav-link" href="/timer">Timer</a>
+        </li>
+        <li class="nav-item <%if(current === "Calculator") {%> active<%}%>">
+          <a class="nav-link" href="/calculator">Calculator</a>
+        </li>
+        <li class="nav-item <%if(current === "Snake") {%> active<%}%>">
+          <a class="nav-link" href="/snake">Snake Game</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/logout">Log Out</a>
+        </li>
+      </ul>
+    </div>
+  </nav>

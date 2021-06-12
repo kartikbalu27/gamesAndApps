@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+        <title> Tic Tac Toe</title>
+        <link rel="stylesheet" type="text/css" href="public/css/style.css">
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1">
+    </head>
+    <body>
+        <%include partials/navbar.ejs %>
+        <div class = "container">
+        <h1>WELCOME TO TIC TAC TOE</h1>
+        </div>
+        <div class = "container">
+        <p id = "instruction">
+            This is a game called tic tac toe. In this game, there are 2 players, one is X 
+            and the other is O. X goes first and your goal is to get 3 in a row. If the 
+            grid gets filled up and there isn't a 3 in a row, it is a tie. Have Fun!
+        </p>
+        </div>
+        <div class = "container">
+            <a href = "/game"><button class = "bigButton" id = "playButton">PLAY</button></a>
+        </div>
+    </body>
+    
+</html>

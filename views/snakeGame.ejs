@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="public/css/style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <%include partials/navbar.ejs %>
+    <button id="start" onclick="play()">Start</button>
+    <button style="display:none" id="snakeReset" onclick="reset()">Reset</button>
+    <div id = "scoreContainer">
+        <h1>Score:<span id = "score">0</span></h1>
+        <h1>High Score:<span id = "highScore">0</span></h1>
+    </div>
+    <div id = "settings">
+        <h1>Settings</h1>
+        <label for = "widthRange">Width</label>
+        <input id = "widthRange" step = "1" type = "range" min = "9" max = "29">
+        <input class = "inputValues" id = "widthValue" type = "number" readonly>
+        <br>
+        <label for = "heightRange">Height</label>
+        <input id = "heightRange" step = "1" type = "range" min = "9" max = "21">
+        <input class = "inputValues" id = "heightValue" type = "number" readonly>
+        <br>
+        <label for = "appleRange">Apples</label>
+        <input id = "appleRange" step = "1" type = "range" min = "1" max = "8">
+        <input class = "inputValues" id = "appleValue" type = "number" readonly>
+        <br>
+        <label for = "speedRange">Speed</label>
+        <input id = "speedRange" step = "1" type = "range" min = "1" max = "10">
+        <input class = "inputValues" id = "speedValue" type = "number" readonly>
+    </div>
+    <div class="canvasContainer"><canvas id="canvas" height="<%=height + 20%>" width="<%=width + 20%>"></canvas></div>
+    <!--minimunWidth:200, maximunWidth:600, minimumHeight:200, maximumHeight:440-->
+    <script>
+        const canvasBorder = "black";
+        const canvasColor = "yellow";
+        const snakeColor = "blue";
+        const snakeBorder = "lightblue";
+        const appleColor = "red";
+        const snakeHead = "green";
+        const gridSize = 20;
+        const padding = 10;
+        const maxSpeed = 10;
+        const speedMultiplier = 60;
+        let width;
+        let height;
+        let gridWidth;
+        let gridHeight;
+        let canvas, ctx;
+        let numberApples = <%=apples%>;
+        let apples = [];
+        let direction;
+        let movement;
+        let firstTime;
+        let score = 0;
+        let scores = <%-scores%>;
+        console.log(scores);
+        let speed = <%=speed%>;
+        // up down left right
+        let snakeTrail;
+        function saveSettings() {
+            $.ajax({url:"/updateSnakeSettings", method:"post", data:{settings:JSON.stringify({width:width, height:height, apples:numberApples, speed:speed})}});
+        }
+        window.onload = function () {
+            document.getElementById("score").innerHTML = score;
+            firstTime = true;
+            canvas = document.getElementById("canvas");
+            width = canvas.width - 2 * padding;
+            height = canvas.height - 2 * padding;
+            gridWidth = width / gridSize;
+            gridHeight = height / gridSize;
+            ctx = canvas.getContext("2d");
+            let widthRange = $("#widthRange");
+            let heightRange = $("#heightRange");
+            let appleRange = $("#appleRange");
+            let speedRange = $("#speedRange");
+            document.getElementById("highScore").innerText = getHighScore();
+            widthRange.on("change", () => {
+                gridWidth = widthRange.val();
+                width = gridWidth*gridSize
+                $("#widthValue").val(gridWidth);
+                canvas.width = width+2*padding
+                reset();
+                saveSettings();
+            })
+            heightRange.on("change", () => {
+                gridHeight = heightRange.val();
+                height = gridHeight*gridSize
+                $("#heightValue").val(gridHeight);
+                canvas.height = height+2*padding
+                reset();
+                saveSettings();
+            })
+            appleRange.on("change", () => {
+                numberApples = appleRange.val()
+                $("#appleValue").val(numberApples);
+                reset();
+                saveSettings();
+            })
+            speedRange.on("change", () => {
+                speed = speedRange.val()
+                $("#speedValue").val(speed);
+                reset();
+                saveSettings();
+            })
+            widthRange.val(gridWidth);
+            widthRange.trigger("change");
+            heightRange.val(gridHeight);
+            heightRange.trigger("change");
+            appleRange.val(numberApples);
+            appleRange.trigger("change");
+            speedRange.val(speed);
+            speedRange.trigger("change");
+            reset();
+            
+        }
+        function getHighScore() {
+            let maximum = 0;
+            for(i = 0;i < scores.length;i++) {
+                maximum = Math.max(maximum, scores[i]);
+            }
+            return maximum;
+        }
+        function spawnSnake(length, _padding) {
+            let startPoint = {};
+            startPoint.x = Math.floor(Math.random() * (gridWidth - 2 * _padding) + _padding);
+            startPoint.y = Math.floor(Math.random() * (gridHeight - 2 * _padding) + _padding);
+            let newSnake = [startPoint];
+            while (newSnake.length === 1) {
+                let random = Math.floor(Math.random() * 4);
+                switch (random) {
+                    case 0://snake facing left
+                        if (gridWidth - startPoint.x > length) {
+                            for (let i = 1; i < length; i++) {
+                                newSnake.push({ x: startPoint.x + i, y: startPoint.y });
+                            }
+                        }
+                        direction = "left";
+                        break;
+                    case 1://snake facing right
+                        if (startPoint.x > length) {
+                            for (let i = 1; i < length; i++) {
+                                newSnake.push({ x: startPoint.x - i, y: startPoint.y });
+                            }
+                        }
+                        direction = "right";
+                        break;
+                    case 2://snake facing up
+                        if (gridHeight - startPoint.y > length) {
+                            for (let i = 1; i < length; i++) {
+                                newSnake.push({ x: startPoint.x, y: startPoint.y + i });
+                            }
+                        }
+                        direction = "up";
+                        break;
+                    case 3:
+                        if (startPoint.y > length) {
+                            for (let i = 1; i < length; i++) {
+                                newSnake.push({ x: startPoint.x, y: startPoint.y - i });
+                            }
+                        }
+                        direction = "down";
+                        break;
+                    default:
+                        break;
+                }
+            }
+            return newSnake;
+        }
+        function reset() {
+            document.getElementById("snakeReset").style.display = "none";
+            document.getElementById("start").style.display = "";
+            snakeTrail = spawnSnake(3, 3);
+            document.getElementById("score").innerHTML = 0;
+            drawContainer();
+            spawnApples();
+            drawApples();
+            drawSnake();
+            $("#settings").show();
+        }
+        function play() {
+            movement = setInterval(move, (maxSpeed + 1 - speed)*speedMultiplier);
+            document.getElementById("start").style.display = "none";
+            $("#settings").hide();
+        }
+        function drawContainer() {
+            ctx.clearRect(0,0,width,height);
+            ctx.fillStyle = canvasColor;
+            ctx.strokeStyle = canvasBorder;
+            ctx.fillRect(padding, padding, width, height);
+            ctx.lineWidth = 1;
+            ctx.strokeRect(padding, padding, width, height);
+            drawGrid();
+        }
+        function drawGrid() {
+            for (let i = 1; i < gridWidth; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * gridSize + padding, padding);
+                ctx.lineTo(i * gridSize + padding, height + padding);
+                ctx.stroke();
+            }
+            for (let i = 1; i < gridHeight; i++) {
+                ctx.beginPath();
+                ctx.moveTo(padding, i * gridSize + padding);
+                ctx.lineTo(width + padding, i * gridSize + padding);
+                ctx.stroke();
+            }
+        }
+        function drawSnake() {
+            for (let i = 0; i < snakeTrail.length; i++) {
+                ctx.fillStyle = i === 0 ? snakeHead : snakeColor;
+                ctx.strokeStyle = snakeBorder;
+                ctx.fillRect(padding + snakeTrail[i].x * gridSize, padding + snakeTrail[i].y * gridSize, gridSize, gridSize);
+                ctx.strokeRect(padding + snakeTrail[i].x * gridSize, padding + snakeTrail[i].y * gridSize, gridSize, gridSize);
+                ctx.strokeStyle = "red";
+                if (i > 0) {
+                    let startPoint = {};
+                    let endPoint = {};
+                    if (snakeTrail[i].x > snakeTrail[i - 1].x) {// means that current block is to the right of previous block
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x - 0.5 * gridSize;
+                        endPoint.y = startPoint.y;
+                    }
+                    else if (snakeTrail[i].x < snakeTrail[i - 1].x) {
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x + 0.5 * gridSize;
+                        endPoint.y = startPoint.y;
+                    }
+                    else if (snakeTrail[i].y > snakeTrail[i - 1].y) {// means that current block is below previous block
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x;
+                        endPoint.y = startPoint.y - 0.5 * gridSize;
+                    }
+                    else if (snakeTrail[i].y < snakeTrail[i - 1].y) {
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x;
+                        endPoint.y = startPoint.y + 0.5 * gridSize;
+                    }
+                    ctx.beginPath();
+                    ctx.moveTo(startPoint.x, startPoint.y);
+                    ctx.lineTo(endPoint.x, endPoint.y);
+                    ctx.stroke();
+                }
+                if (i < snakeTrail.length - 1) {
+                    let startPoint = {};
+                    let endPoint = {};
+                    if (snakeTrail[i].x > snakeTrail[i + 1].x) {// means that current block is to the right of next block
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x - 0.5 * gridSize;
+                        endPoint.y = startPoint.y;
+                    }
+                    else if (snakeTrail[i].x < snakeTrail[i + 1].x) {
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x + 0.5 * gridSize;
+                        endPoint.y = startPoint.y;
+                    }
+                    else if (snakeTrail[i].y > snakeTrail[i + 1].y) {// means that current block is above next block
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x;
+                        endPoint.y = startPoint.y - 0.5 * gridSize;
+                    }
+                    else if (snakeTrail[i].y < snakeTrail[i + 1].y) {
+                        startPoint.x = padding + (snakeTrail[i].x + 0.5) * gridSize;
+                        startPoint.y = padding + (snakeTrail[i].y + 0.5) * gridSize;
+                        endPoint.x = startPoint.x;
+                        endPoint.y = startPoint.y + 0.5 * gridSize;
+                    }
+                    ctx.beginPath();
+                    ctx.moveTo(startPoint.x, startPoint.y);
+                    ctx.lineTo(endPoint.x, endPoint.y);
+                    ctx.stroke();
+                }
+            }
+        }
+        document.onkeydown = userInput;
+        function move() {
+            document.getElementById("score").innerHTML = score;
+            let temp;
+            switch (direction) {
+                case "left":
+                    temp = { x: snakeTrail[0].x - 1, y: snakeTrail[0].y };
+                    break;
+                case "up":
+                    temp = { x: snakeTrail[0].x, y: snakeTrail[0].y - 1 };
+                    break;
+                case "right":
+                    temp = { x: snakeTrail[0].x + 1, y: snakeTrail[0].y };
+                    break;
+                case "down":
+                    temp = { x: snakeTrail[0].x, y: snakeTrail[0].y + 1 };
+                    break;
+                default:
+                    break;
+            }
+            if (temp.x < 0 || temp.y < 0 || temp.x >= gridWidth || temp.y >= gridHeight) {
+                die();
+                return;
+            }
+            if (snakeTrail.slice(1).find(block => block.x === temp.x && block.y === temp.y)) {
+                die()
+                return;
+            }
+            let appleIndex = apples.findIndex(apple => apple.x === snakeTrail[0].x && apple.y === snakeTrail[0].y);
+            if (appleIndex === -1) {
+                snakeTrail.pop();
+            }
+            else {
+                apples.splice(appleIndex, 1);
+                score++;
+                spawnApples();
+            }
+            snakeTrail.unshift(temp);
+            drawContainer();
+            drawApples();
+            drawSnake();
+        }
+        function die() {
+            clearInterval(movement);
+            document.getElementById("snakeReset").style.display = "";
+            $.ajax({url: "/saveScore", type: "post", data: {value:score}});
+            scores.push(score);
+            document.getElementById("highScore").innerText = getHighScore();
+        }
+        function spawnApples() {
+            if(apples.length > numberApples) {
+                apples.splice(numberApples, apples.length - numberApples)
+            }
+            for(let i = apples.length; i < numberApples; i++) {
+                let appleX = Math.floor(Math.random() * gridWidth);
+                let appleY = Math.floor(Math.random() * gridHeight);
+                apples.push({x:appleX, y:appleY});
+            }
+        }
+        function drawApple(appleX, appleY) {
+            ctx.fillStyle = appleColor;
+            ctx.fillRect(padding + appleX * gridSize, padding + appleY * gridSize, gridSize, gridSize);
+        }
+        function drawApples() {
+            for(let apple of apples) {
+                drawApple(apple.x, apple.y);
+            }
+        }
+        function userInput(event) {
+            let keyCode = event.keyCode;
+            /*
+              37	left arrow
+              38	up arrow
+              39	right arrow
+              40	down arrow
+            */
+            //determine which way snake is facing
+            if (keyCode === 37) {
+                if (snakeTrail[0].x - 1 === snakeTrail[1].x) {
+                    return;
+                }
+                direction = "left";
+            }
+            if (keyCode === 38) {
+                if (snakeTrail[0].y - 1 === snakeTrail[1].y) {
+                    return;
+                }
+                direction = "up";
+            }
+
+            if (keyCode === 39) {
+                if (snakeTrail[0].x + 1 === snakeTrail[1].x) {
+                    return;
+                }
+                direction = "right";
+            }
+            if (keyCode === 40) {
+                if (snakeTrail[0].y + 1 === snakeTrail[1].y) {
+                    return;
+                }
+                direction = "down";
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>

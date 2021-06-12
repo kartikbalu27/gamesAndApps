@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Log In</title>
+    </head> 
+    <body>
+    <form action = "/login" method = "post">
+        <div class = "container">
+            <%=message%>
+            <h1>Log In</h1>
+            <input name = "username" class = "signingIn" placeholder="Username">
+            <input name = "password" class = "signingInn" placeholder="Password" type = "password">
+            <a class = "text">Forgot your password?</a>
+            <button class = "signInButtonn">Log In</button>
+            <h1>OR</h1>
+            <a href = "/signup">Sign Up</a> 
+        </div>
+    </form>
+    </body>
+</html>
+    <style>
+        h1{
+            color:blue;
+        }
+        body{
+            background-color: rgb(192, 174, 7);
+        }
+        .container{
+            background-color:rgb(221, 132, 132);
+            text-align:center;
+            margin-left:450px;
+            width:500px;
+            height:675px;
+            border:2px solid black;
+            border-radius:12px;
+        }
+        .signingIn{
+            font-size:25px;
+            width:450px;
+            height:50px;
+            margin-bottom:30px;
+            color:rgb(109, 18, 6);
+        }
+        .signInButton{
+            font-size:25px;
+            width:400px;
+            height:50px;
+            margin-bottom:20px;
+            background-color:rgb(5, 70, 131);
+            color:white;
+            font-weight:bold;
+            transition-duration : 0.4s;
+        }
+        .signInButtonn{
+            font-size:25px;
+            width:400px;
+            height:50px;
+            margin-top:40px;
+            margin-bottom:20px;
+            background-color:rgb(5, 70, 131);
+            color:white;
+            font-weight:bold;
+            transition-duration : 0.4s;
+            border-radius:12px;
+        }
+        .signInButton:hover{
+            box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
+            cursor:pointer;
+        }
+        .signingInn{
+            font-size:25px;
+            width:450px;
+            height:50px;
+            margin-bottom:7px;
+            color:rgb(109, 18, 6);
+        }
+        #or{
+            color:rgb(14, 10, 10);
+        }
+        #google{
+            background-color:rgb(134, 15, 15);
+        }
+        .text{
+            margin-right:300px;
+            color:rgb(11, 64, 180);
+        }
+        .text:hover{
+            cursor:pointer;
+            text-decoration:underline;
+            color:rgb(4, 17, 92);
+        }
+</style>

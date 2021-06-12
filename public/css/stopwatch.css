@@ -1,0 +1,58 @@
+.header { 
+    text-align:center;
+    color: rgb(8, 63, 107);
+
+}
+.link-spacing{
+    padding:10px;
+    color:rgb(8, 63, 107);
+}
+.link-spacing:hover{
+    color: rgb(112, 5, 5);
+    font-weight:bold;
+}
+#start{
+    font-size:60px;
+    padding:20px;
+    margin:20px;
+    color: rgb(8, 63, 107);
+    background-color:rgb(216, 184, 184);
+}
+#start:hover {
+    background-color: rgb(112, 5, 5);
+    color:rgb(184, 181, 4);
+    cursor: pointer;
+}
+#stop{
+    font-size:60px;
+    padding:20px;
+    margin:20px;
+    color: rgb(8, 63, 107);
+    background-color:rgb(216, 184, 184);
+}
+#stop:hover {
+    background-color: rgb(112, 5, 5);
+    color:rgb(184, 181, 4);
+    cursor: pointer;
+}
+#resetTimer{
+    font-size:60px;
+    padding:20px;
+    margin:20px;
+    color: rgb(8, 63, 107);
+    background-color:rgb(216, 184, 184);
+}
+#resetTimer:hover {
+    background-color: rgb(112, 5, 5);
+    color:rgb(184, 181, 4);
+    cursor: pointer;
+}
+.align{
+    text-align:center;
+}
+#stopwatch{
+    text-align:center;
+}
+#stopwatchdisplay{
+    font-size:100px;
+}

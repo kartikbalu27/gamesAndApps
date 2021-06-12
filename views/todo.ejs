@@ -1,0 +1,140 @@
+<!doctype html>
+<head>
+<title>Todo app</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="public/css/style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <%include partials/navbar.ejs %>
+    <h2 id = "head"><em>TODO APP</em></h2>
+    <div class = "todoContainer">
+        <div> 
+            <input type="text" placeholder="Enter here" id = "Input">  
+            <button id = "btn" onclick="newElement()">Enter</button>
+            <button onclick = "showAll()">All</button>
+            <button onclick = "showSeperated()">Seperated</button>
+        </div> 
+        
+        <h2 id = "todo" class = "hide">Todo</h2>
+        <ul id = "myList">
+            
+            
+        </ul>
+
+        <hr class = "hide">
+        <h2 id = "complete" class = "hide">Completed</h2>
+        <ul id = "completed">
+
+        </ul>
+    </div>
+    <script>
+        /* localstorage stores in browser. Local storage and session storage 
+        in broweser. Session storage clears everytime you go to the page.
+        Use keys and value. Javascript objects use keys and values. Key called todo-items.
+        Value is what we are setting. Get Item pass a value. Sees if there is key in value.
+        If there is key, return value.   
+        */
+        function showAll(){
+            $.ajax({url:"/updateValue", type:"post", data:{value:"false"}});
+            let elementsToHide = document.getElementsByClassName('hide');
+            for(let element of elementsToHide){
+                element.style.display = 'none';
+            }
+        }
+        function showSeperated(){
+            $.ajax({url:"/updateValue", type:"post", data:{value:"true"}});
+            let elementsToHide = document.getElementsByClassName('hide');
+            for(let element of elementsToHide){
+                element.style.display = 'block';
+            }
+        }
+        let separated = <%=separated%>;
+        if(!separated){
+            showAll();
+        }
+        /* if todo-items defined, read from storage. Parse opposite of stringify.
+        
+        */
+        let todoItems = <%-todoItems %>;
+        // todoItems.forEach(function(item){
+        //     createTask(item, false);
+        // });
+        for(let i = 0; i < todoItems.length; i++) {
+            let item = todoItems[i];
+            createTask(item, false);// createTask is function, takes in value and checked.
+        }
+        
+        let completedItems = <%-completedItems%>;
+        completedItems.forEach(function(item){
+            createTask(item, true); 
+        });
+        
+        function newElement() {
+            let inputValue = document.getElementById("Input").value;
+            if (inputValue === "") {
+                return;
+            }
+            createTask(inputValue, false);
+            todoItems.push(inputValue);//double check if needed
+            document.getElementById("Input").value = "";
+            $.ajax({url:"/updateItems", type:"post", data:{completedItems:JSON.stringify(completedItems), todoItems:JSON.stringify(todoItems)}});
+        }
+        /*
+        
+        
+        */
+        function createTask(value, checked) {
+            let newItem = document.createElement("li");//creates element with tag name
+            newItem.textContent = value; // sets textContent to value
+            newItem.onclick = function () { // click is event interacts with user
+                //when a task is clicked
+                newItem.classList.toggle("check"); // toggle says if it doesnt have a check, check it has a check unchecks it.
+                if(newItem.classList.contains("check")){// if has check
+                    document.getElementById("completed").appendChild(newItem); // append child means add inside
+                    let indexOfItem = todoItems.indexOf(value);
+                    /* splice takes in 1 2 or 3 arguments. First argument is index. Second is number of items to delete.
+                    */
+                    todoItems.splice(indexOfItem, 1);// deletes one item from index. 
+                    completedItems.push(value); // delete value then push to complete
+                }
+                else{
+                    document.getElementById("myList").appendChild(newItem);
+                    let indexOfItem = completedItems.indexOf(value);
+                    completedItems.splice(indexOfItem, 1);
+                    todoItems.push(value);
+                }
+                $.ajax({url:"/updateItems", type:"post", data:{completedItems:JSON.stringify(completedItems), todoItems:JSON.stringify(todoItems)}});
+            }
+            let span = document.createElement("span");
+            span.textContent = "\u00D7";// unicode is backslash u and the code
+            span.className = "delete";
+            newItem.appendChild(span);
+            span.onclick = function(e) {
+                e.stopImmediatePropagation();//Tells event to keep on element
+                newItem.remove();
+                let indexOfItem = todoItems.indexOf(value);
+                if (indexOfItem === -1) {
+                    indexOfItem = completedItems.indexOf(value);
+                    completedItems.splice(indexOfItem, 1);
+                }
+                else {
+                    todoItems.splice(indexOfItem, 1);
+                }
+                $.ajax({url:"/updateItems", type:"post", data:{completedItems:JSON.stringify(completedItems), todoItems:JSON.stringify(todoItems)}});
+            }
+            if(checked) {
+                document.getElementById("completed").appendChild(newItem);
+                newItem.classList.add("check");
+            }
+            else{
+                document.getElementById("myList").appendChild(newItem);
+            }
+        }
+    </script>
+
+</body>
+
+
+</html>

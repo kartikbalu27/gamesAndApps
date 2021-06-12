@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Timer</title>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+        <link rel="stylesheet" type="text/css" href="public/css/style.css">
+        <link rel="stylesheet" type="text/css" href="public/css/stopwatch.css">
+    </head>    
+        <body>
+            <%include partials/navbar.ejs %>
+            <div id = "stopwatch">            
+            <h2 class = "header">STOPWATCH<h2>
+            <h1 id = "stopwatchdisplay">00:00:00</h1>    
+            </div>
+            <br>
+            <br>
+            <br>
+            <div class = "align" >
+            <button id = "start" class = "bigButton" onclick = "startStop()">Start</button>
+            <button id = "stop" class = "bigButton" onclick = "startStop2()">Stop</button>
+            <button id = "resetTimer" class = "bigButton" onclick = "window.location.reload()">Reset</button>
+            </div>
+            <script>
+            
+            let seconds = 0;
+            let minutes = 0;
+            let hours = 0; 
+
+            let displaySeconds = 0;
+            let displayMinutes = 0;
+
+            let interval = null;
+            
+            let status = "stopped";
+            
+            
+            function stopwatch (){
+                seconds++;
+        
+
+                if(seconds/60 === 1){
+                        seconds = 0;
+                        minutes++;
+
+                        if(minutes/60 === 1){
+                            minutes = 0;
+                            hours++;
+                        }
+                    }
+                 if(seconds < 10 ){
+                    displaySeconds = "0" + seconds.toString();
+                 }
+                 
+                 else{
+                     displaySeconds = seconds;
+                 }
+
+                 if(minutes < 10){
+                     displayMinutes = "0" + minutes.toString();
+                  }
+
+                 else{
+                     displayMinutes = minutes;
+                 }
+                document.getElementById("stopwatchdisplay").innerHTML = hours + ":" + displayMinutes + ":" + displaySeconds;
+            }
+            const button = document.getElementById('start');
+            function startStop(){
+                button.disabled = true;
+                if(status === "stopped"){
+                    interval = window.setInterval(stopwatch, 1000);
+                    status = "started";
+                } 
+            }
+            function startStop2(){
+                button.disabled = false;
+                if (status === "started") {
+                    interval = window.clearInterval(interval);
+                    status = "stopped";
+                }
+            }
+            /*function reset(){
+                window.clearInterval(interval);
+                seconds = 0;
+                minutes = 0;
+                hours = 0;
+                document.getElementById("stopwatchdisplay").innerHTML = "00:00:00";
+                status = "started";
+                button.disabled = false;
+            } */
+            </script>
+        </body>
+</html>
+

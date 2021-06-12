@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="public/css/style.css">
+    <title> Tic Tac Toe</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <meta name = "viewport" content = "width = device-width, initial-scale = 1">
+</head>
+<body>
+<a href = "/ticTacToe" id = "homeButton"><button>Back</button></a>
+<div class = "container">
+    <h1>Tic Tac Toe</h1>
+    <div id = "centerContainer">
+        <a href = "/game"><button id = "reset">Reset</button></a>
+        <table id = "playingTable">
+        <tr>
+            <td id = "0"></td>
+            <td id = "1" class="vertical"></td>
+            <td id = "2"></td>
+        </tr>
+        <tr>
+            <td id = "3" class="horizontal"></td>
+            <td id = "4" class="vertical horizontal"></td>
+            <td id = "5" class="horizontal"></td>
+        </tr>
+        <tr>
+            <td id = "6"></td>
+            <td id = "7" class="vertical"></td>
+            <td id = "8"></td>
+        </tr>
+        <div class = "winLine center vertical"></div>
+        <div class = "winLine right vertical"></div>
+        <div class = "winLine left vertical"></div>
+        <div class = "winLine top horizontal"></div>
+        <div class = "winLine bottom horizontal"></div>
+        <div class = "winLine center horizontal"></div>
+        <div class = "winLine right diagonal"></div>
+        <div class = "winLine left diagonal"></div>
+        </table>
+        <div>
+            <h3>Player:</h3>
+            <span id = "turn">X</span>   
+        </div>
+    </div> 
+    <br>
+    <h2 id = "winner"></h2> 
+    <h3>SCORE</h3> 
+    <table id = "scoreTable">
+        <tr>
+            <th>Player X</th>
+            <th>Player O</th>
+        </tr>
+        <tr>
+            <td id = "xScore"></td>
+            <td id = "oScore"></td>
+        </tr>
+    </table> 
+    <button id = "resetScore" onclick = "resetScore()">Reset Score</button>
+</div>
+<script>
+    let xScore = <%=xScore %>;
+    $("#xScore").text(xScore);
+    let oScore = <%=oScore %>;
+    $("#oScore").text(oScore);
+    let gridPlaces = ["","","","","","","","",""];
+    let current = "X";
+    let win = false; 
+    $("#playingTable td").click(function(e) {
+        e.stopPropagation();
+        if(win) return;
+        console.log($(this))
+        if($($(this)[0]).hasClass("cross")||$($(this)[0]).hasClass("circle")) {
+            return
+        }
+        gridPlaces[$(this)[0].id] = current;
+        if(current === "X"){
+            $(this).addClass("cross");
+            current = "O";
+        }
+        else {
+            $(this).addClass("circle");
+            current = "X";
+        }
+        $("#turn").text(current);
+        checkIf();
+    });
+    function checkIf() {
+        if(gridPlaces[0] != "" && gridPlaces[0] === gridPlaces[1] && gridPlaces[1] === gridPlaces[2]){
+            win = true;
+            $(".winLine.top.horizontal").show();
+            $($("td")[0]).addClass("win");
+            $($("td")[1]).addClass("win");
+            $($("td")[2]).addClass("win");
+        }
+        if(gridPlaces[3] != "" && gridPlaces[3] === gridPlaces[4] && gridPlaces[4] === gridPlaces[5]){
+            win = true;
+            $(".winLine.center.horizontal").show();
+            $($("td")[3]).addClass("win");
+            $($("td")[4]).addClass("win");
+            $($("td")[5]).addClass("win");
+        }
+        if(gridPlaces[6] != "" && gridPlaces[6] === gridPlaces[7] && gridPlaces[7] === gridPlaces[8]){
+            win = true;
+            $(".winLine.bottom.horizontal").show();
+            $($("td")[6]).addClass("win");
+            $($("td")[7]).addClass("win");
+            $($("td")[8]).addClass("win");
+        }
+        if(gridPlaces[0] != "" && gridPlaces[0] === gridPlaces[3] && gridPlaces[3] === gridPlaces[6]){
+            win = true;
+            $(".winLine.left.vertical").show();
+            $($("td")[0]).addClass("win");
+            $($("td")[3]).addClass("win");
+            $($("td")[6]).addClass("win");
+        }
+        if(gridPlaces[1] != "" && gridPlaces[1] === gridPlaces[4] && gridPlaces[4] === gridPlaces[7]){
+            win = true;
+            $(".winLine.center.vertical").show();
+            $($("td")[1]).addClass("win");
+            $($("td")[4]).addClass("win");
+            $($("td")[7]).addClass("win");
+        }
+        if(gridPlaces[2] != "" && gridPlaces[2] === gridPlaces[5] && gridPlaces[5] === gridPlaces[8]){
+            win = true;
+            $(".winLine.right.vertical").show();
+            $($("td")[2]).addClass("win");
+            $($("td")[5]).addClass("win");
+            $($("td")[8]).addClass("win");
+        }
+        if(gridPlaces[0] != "" && gridPlaces[0] === gridPlaces[4] && gridPlaces[4] === gridPlaces[8]){
+            win = true;
+            $(".winLine.left.diagonal").show();
+            $($("td")[0]).addClass("win");
+            $($("td")[4]).addClass("win");
+            $($("td")[8]).addClass("win");
+        }
+        if(gridPlaces[2] != "" && gridPlaces[2] === gridPlaces[4] && gridPlaces[4] === gridPlaces[6]){
+            win = true;
+            $(".winLine.right.diagonal").show();
+            $($("td")[2]).addClass("win");
+            $($("td")[4]).addClass("win");
+            $($("td")[6]).addClass("win");
+        }
+        if(win){
+            $("#winner").text((current === "O"?"X":"O") + " wins!");
+            if(current === "O"){
+                xScore++;
+                $("#xScore").text(xScore);
+                
+            }
+            else{
+                oScore++;
+                $("#oScore").text(oScore);
+                
+            }
+            $.ajax({url: "/updateScores", type: "post", data: {data:JSON.stringify({xScore: xScore, oScore:oScore})}});
+            //if current === 0 is true return X and if it is false return O.
+        }
+        else if(!gridPlaces.filter(cell => cell === "").length){
+            $("#winner").text("Tie");
+        }
+
+    }
+    function resetScore(){
+        oScore = 0;
+        xScore = 0;
+        $.ajax({url: "/updateScores", type: "post", data: {data:JSON.stringify({xScore: xScore, oScore:oScore})}});
+        $("#oScore").text(oScore);
+        $("#xScore").text(xScore);
+    }
+   
+    
+
+
+</script>
+</body>
+
+</html>
