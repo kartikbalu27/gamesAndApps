@@ -294,7 +294,6 @@ body{
     color:white;
     background-color:black;
     height:50px;
-    width:200px;
     font-size:20px;
     text-align:center;
 }
@@ -348,9 +347,7 @@ body{
 }
 #start{
     margin-left:630px;
-    width:150px;
-    height:75px;
-    font-size:30px;
+    font-size:50px;
     color:red;
     background-color:blue;
 }
@@ -373,6 +370,6 @@ body{
     left:125px;
     top:225px;
 }
-.inputValues{
+.Values{
     width:40px;
 }
