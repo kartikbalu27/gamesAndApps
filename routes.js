@@ -14,6 +14,9 @@ module.exports = function(app, passport){
         req.logout();
         res.redirect("/");
     });
+    app.get("/advancedcalculator", [isLoggedIn], (req, res) =>{
+        res.render("advancedCalc.ejs", {current:"AdvancedCalculator"});
+    })
     app.get("/calculator", [isLoggedIn], (req, res) =>{
         res.render("calculator.ejs", {current:"Calculator"});
     })

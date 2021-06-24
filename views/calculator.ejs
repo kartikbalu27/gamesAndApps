@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<html>
 <head>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
     <link rel="stylesheet" href="public/css/style.css">
     <title>Calculator</title>
 </head>
-<html>
+<body>
     <%include partials/navbar.ejs %>
     <h1 id = "head">WELCOME TO CALCULATOR</h1>
     <h3 id = "headTwo">(Only calculates for 2 numbers)</h3>
@@ -52,4 +53,5 @@
             document.getElementById("result").innerHTML = Math.floor(a/b) + " r " + a%b;
         }
     </script>
+    </body>
 </html>

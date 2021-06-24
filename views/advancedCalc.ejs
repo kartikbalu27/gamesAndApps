@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link rel="stylesheet" href="public/css/style.css">
+    <link rel="stylesheet" href="public/css/calc.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <title>Calculator</title>
+</head>
+<body>
+    <%include partials/navbar.ejs%>
+    <h1 id = "advancedHead">Advanced Calculator</h1>
+            <div id = "rect">
+                <div id = "box">0</div>
+                <div class = "rowCalc">
+                    <button id = "clear" onclick = "window.location.reload()">ALL CLEAR</button>
+                    <button class = "operations" id = plus>+</button>
+
+                </div>
+                <div class = "rowCalc">
+                    <button class = "numbers" id = "one">1</button>
+                    <button class = "numbers" id = "two">2</button>
+                    <button class = "numbers" id = "three">3</button>
+                    <button class = "operations" id = "subtract"> - </button>
+                </div>
+                <div class = "rowCalc">
+                    <button class = "numbers" id = "four">4</button>
+                    <button class = "numbers" id = "five">5</button>
+                    <button class = "numbers" id = "six">6</button>
+                    <button class = "operations" id = "multiply">÷</button>
+                </div>
+                <div class = "rowCalc">
+                    <button class = "numbers" id = "seven">7</button>
+                    <button class = "numbers" id = "eight">8</button>
+                    <button class = "numbers" id = "nine" >9</button>
+                    <button class = "operations" id = "divide">x</button>
+                </div>
+                <div class = "rowCalc">
+                    <button class = "numbers" id = "zero">0</button>
+                    <button class = "operations" id = "equals"> =</button>
+                </div>
+        </div>
+        <script>
+            let number = "0";
+            function updateBox(value) {
+                number += value;
+                $("#box").text(number);
+            }
+            $("button").click(function(){updateBox($(this).text())});
+        </script>
+</body>
+</html>
